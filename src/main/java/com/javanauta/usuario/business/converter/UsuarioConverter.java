@@ -19,8 +19,10 @@ public class UsuarioConverter {
                 .nome(usuarioDTO.getNome())
                 .email(usuarioDTO.getEmail())
                 .senha(usuarioDTO.getSenha())
-                .endereco(paraListaEndereco(usuarioDTO.getEndereco()))
-                .telefone(paraListaTelefone(usuarioDTO.getTelefone()))
+                .endereco(usuarioDTO.getEndereco() != null ?
+                        paraListaEndereco(usuarioDTO.getEndereco()) : null)
+                .telefone(usuarioDTO.getTelefone() != null ?
+                        paraListaTelefone(usuarioDTO.getTelefone()) : null)
                 .build();
     }
 
@@ -50,14 +52,16 @@ public class UsuarioConverter {
                 .build();
     }
 
-    public UsuarioDTO paraUsuarioDTO(Usuario usuario){
+    public UsuarioDTO paraUsuarioDTO(Usuario usuarioDTO){
         return UsuarioDTO.builder()
-                .id(usuario.getId())
-                .nome(usuario.getNome())
-                .email(usuario.getEmail())
-                .senha(usuario.getSenha())
-                .endereco(paraListaEnderecoDTO(usuario.getEndereco()))
-                .telefone(paraListaTelefoneDTO(usuario.getTelefone()))
+                .id(usuarioDTO.getId())
+                .nome(usuarioDTO.getNome())
+                .email(usuarioDTO.getEmail())
+                .senha(usuarioDTO.getSenha())
+                .endereco(usuarioDTO.getEndereco() != null ?
+                        paraListaEnderecoDTO(usuarioDTO.getEndereco()) : null)
+                .telefone(usuarioDTO.getTelefone() != null ?
+                        paraListaTelefoneDTO(usuarioDTO.getTelefone()) : null)
                 .build();
     }
 
